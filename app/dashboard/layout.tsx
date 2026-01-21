@@ -24,14 +24,37 @@ export default function DashboardLayout({
         avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuARXNH-vkGwvmEhwQRV0IBO_YK7Xod_Wo3k6CMwblM4Ws7uMmpyWIT5Ci-rHoheNbf_tLN2oQc8kcW9m9Tuym1MPeHL5weg6KkSNIJ4SvAnBQjcmFGMSSXG8Ar6ipUgF3YK8OwS3iMuqrzhYiL7Ad1HbxsVMWUYgilEndXUlLsE7QNfbzf2ggec8jaB4UoYJPo6fXKLfeGtSuVg2Trz9gmwQTPZy7SHeLT_7Kzp-fuOUTiTPJx8crF1TzcRaCPP1T6Dj2S263LUNwbL"
     };
 
-    const navItems = [
-        { name: "Overview", icon: "dashboard", path: `/dashboard/${currentUser.role}`, active: pathname === `/dashboard/${currentUser.role}` },
-        { name: "Explore", icon: "map", path: "/explore", active: pathname === "/explore" },
-        { name: "My Tasks", icon: "task", path: "/dashboard/tasks", active: pathname === "/dashboard/tasks" },
-        { name: "Messages", icon: "chat", path: "/dashboard/messages", active: pathname === "/dashboard/messages" },
-        { name: "Wallet", icon: "account_balance_wallet", path: "/dashboard/wallet", active: pathname === "/dashboard/wallet" },
-        { name: "Profile", icon: "person", path: "/dashboard/profile", active: pathname === "/dashboard/profile" },
+    const artisanNavItems = [
+        { name: "Overview", icon: "dashboard", path: "/dashboard/artisan", active: pathname === "/dashboard/artisan" },
+        { name: "Marketplace", icon: "storefront", path: "/dashboard/artisan/marketplace", active: pathname === "/dashboard/artisan/marketplace" },
+        { name: "My Tasks", icon: "task", path: "/dashboard/artisan/tasks", active: pathname === "/dashboard/artisan/tasks" },
+        { name: "Earnings", icon: "payments", path: "/dashboard/artisan/earnings", active: pathname === "/dashboard/artisan/earnings" },
+        { name: "Reviews", icon: "star", path: "/dashboard/artisan/reviews", active: pathname === "/dashboard/artisan/reviews" },
+        { name: "Profile", icon: "person", path: "/dashboard/artisan/profile", active: pathname === "/dashboard/artisan/profile" },
     ];
+
+    const clientNavItems = [
+        { name: "Overview", icon: "dashboard", path: "/dashboard/client", active: pathname === "/dashboard/client" },
+        { name: "Find Artisans", icon: "search", path: "/explore", active: pathname === "/explore" },
+        { name: "My Requests", icon: "history", path: "/dashboard/client/requests", active: pathname === "/dashboard/client/requests" },
+        { name: "Payments", icon: "receipt_long", path: "/dashboard/client/payments", active: pathname === "/dashboard/client/payments" },
+        { name: "Profile", icon: "person", path: "/dashboard/client/profile", active: pathname === "/dashboard/client/profile" },
+    ];
+
+    const adminNavItems = [
+        { name: "Overview", icon: "dashboard", path: "/dashboard/admin", active: pathname === "/dashboard/admin" },
+        { name: "Users", icon: "group", path: "/dashboard/admin/users", active: pathname === "/dashboard/admin/users" },
+        { name: "Tasks", icon: "task", path: "/dashboard/admin/tasks", active: pathname === "/dashboard/admin/tasks" },
+        { name: "Payments", icon: "payments", path: "/dashboard/admin/payments", active: pathname === "/dashboard/admin/payments" },
+        { name: "Settings", icon: "settings", path: "/dashboard/admin/settings", active: pathname === "/dashboard/admin/settings" },
+    ];
+
+    let navItems = clientNavItems;
+    if (currentUser.role === 'artisan') {
+        navItems = artisanNavItems;
+    } else if (currentUser.role === 'admin') {
+        navItems = adminNavItems;
+    }
 
     return (
         <div className="flex h-screen w-full overflow-hidden bg-white text-gray-900">

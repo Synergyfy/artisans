@@ -9,19 +9,19 @@ const NARRATIVES = [
   {
     title: "Crafting Your Home with Precision.",
     subtitle: "Connect with elite artisans and master craftsmen for your home's most essential needs.",
-    image: "https://images.unsplash.com/photo-1581578731548-c64695ce6958?q=80&w=2670&auto=format&fit=crop",
+    image: "/assets/images/work_1.png",
     color: "from-green-600 to-green-800"
   },
   {
     title: "Expertise That Transmutes Spaces.",
     subtitle: "Experience seamless home transformations with vetted professionals dedicated to quality.",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2670&auto=format&fit=crop",
+    image: "/assets/images/work_2.png",
     color: "from-blue-600 to-blue-800"
   },
   {
     title: "Your Vision, Our Mastery.",
     subtitle: "From intricate woodwork to complex electrical, we bring the best artisans to your doorstep.",
-    image: "https://images.unsplash.com/photo-1541604193435-225878996ac3?q=80&w=2670&auto=format&fit=crop",
+    image: "/assets/images/work_3.png",
     color: "from-orange-600 to-orange-800"
   }
 ];
@@ -31,7 +31,7 @@ const TESTIMONIALS = [
     text: "Artisans saved my renovation. The carpenter they sent was incredibly skilled and finished the custom shelving in just two days.",
     name: "Sarah Jenkins",
     role: "Homeowner",
-    avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhaMMVBB_XUigfwWdQJeWuHqwKJ6E8m-vaHAcbWHuMfW1LUOZB8Dxg0kpb1yUj9dH1R-kU1k6Jo1rM3g96Rkvy9WfraqHq5UYTPkDzA9QlJBVRXO4AP1MiSZQZmucglYioBR739u7uVjhx5WOVFfiOhynCPQcYrEaC2Sbe-3f6-yYN-Jw9MX3B1BezfhiFpj5kzYqtVu9M8Zf2gzK7DHuK9_fya-9Ox_F_d69ZZp_51Ol6lbxfnzGapc0Cxf41SiGabelIJEFQXjR1"
+    avatar: "/assets/images/sarah_profile.png"
   },
   {
     text: "Had a plumbing emergency at 10 PM. Used the app and had a verified plumber at my door within the hour. Lifesavers!",
@@ -342,7 +342,7 @@ export default function Home() {
           <div className="absolute left-0 top-0 bottom-0 w-32 bg-linear-to-r from-white to-transparent z-10 pointer-events-none"></div>
           <div className="absolute right-0 top-0 bottom-0 w-32 bg-linear-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
-          {/* Row 1: Left Scroll */} 
+          {/* Row 1: Left Scroll */}
           <motion.div
             className="flex gap-8 w-max"
             animate={{ x: [0, -2000] }}
@@ -367,7 +367,7 @@ export default function Home() {
             ))}
           </motion.div>
 
-          {/* Row 2: Right Scroll */} 
+          {/* Row 2: Right Scroll */}
           <motion.div
             className="flex gap-8 w-max"
             animate={{ x: [-2000, 0] }}

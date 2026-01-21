@@ -82,9 +82,9 @@ export default function PaymentSuccessPage() {
 
             {/* Footer Branding Area (Subtle) */}
             <div className="mt-16 opacity-30 flex gap-6 pointer-events-none grayscale hover:grayscale-0 transition-all duration-700">
-                <div className="size-16 rounded-2xl bg-cover bg-center border border-gray-300" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1581578731548-c64695ce6958?q=80&w=200&auto=format&fit=crop')" }}></div>
-                <div className="size-16 rounded-2xl bg-cover bg-center border border-gray-300" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=200&auto=format&fit=crop')" }}></div>
-                <div className="size-16 rounded-2xl bg-cover bg-center border border-gray-300" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1541604193435-225878996ac3?q=80&w=200&auto=format&fit=crop')" }}></div>
+                <div className="size-16 rounded-2xl bg-cover bg-center border border-gray-300" style={{ backgroundImage: "url('/assets/images/work_1.png')" }}></div>
+                <div className="size-16 rounded-2xl bg-cover bg-center border border-gray-300" style={{ backgroundImage: "url('/assets/images/work_2.png')" }}></div>
+                <div className="size-16 rounded-2xl bg-cover bg-center border border-gray-300" style={{ backgroundImage: "url('/assets/images/work_3.png')" }}></div>
             </div>
 
             <footer className="mt-auto py-10 text-center text-text-secondary text-[10px] font-black uppercase tracking-[0.2em] opacity-40">

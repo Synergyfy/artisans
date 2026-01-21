@@ -1,0 +1,15 @@
+--select tags eg plumber ,
+
+
+
+
+--make the professional title multi.
+
+--escrow method of payment
+
+
+--subscription model for professionals.
+
+--crossplatform payment
+
+--auto approval by the system but admin can later intervene.

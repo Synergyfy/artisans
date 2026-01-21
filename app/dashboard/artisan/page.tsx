@@ -1,14 +1,66 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { useAuthStore } from "@/store/useAuthStore";
+import { useArtisanStore } from "@/store/useArtisanStore";
+import IncomingRequestOverlay from "@/components/dashboard/artisan/IncomingRequestOverlay";
+import ActiveJobView from "@/components/dashboard/artisan/ActiveJobView";
+import JobCompletionModal from "@/components/dashboard/artisan/JobCompletionModal";
 
 export default function ArtisanDashboardPage() {
     const { user } = useAuthStore();
     const currentUser = user || { name: "Alex", role: "artisan" };
+
+    // Use Zustand store instead of local state
+    const { jobStatus, setJobStatus } = useArtisanStore();
+
+    // Sync with localStorage is handled by Zustand persist middleware, 
+    // so we don't need manual useEffect for that anymore.
+
+    const [isCompletionModalOpen, setIsCompletionModalOpen] = React.useState(false);
+
+    const handleSimulateRequest = () => {
+        setJobStatus('incoming');
+    };
+
+    const handleAcceptRequest = () => {
+        setJobStatus('accepted');
+    };
+
+    const handleDeclineRequest = () => {
+        setJobStatus('idle');
+    };
+
+    const handleJobComplete = () => {
+        setJobStatus('completed');
+        setIsCompletionModalOpen(true);
+    };
+
+    const handleCloseCompletionModal = () => {
+        setIsCompletionModalOpen(false);
+        setJobStatus('idle');
+    };
+
+    if (jobStatus === 'accepted' || jobStatus === 'in_progress') {
+        return <ActiveJobView onComplete={handleJobComplete} />;
+    }
+
     return (
-        <div className="w-full min-h-full bg-white animate-fade-in-up p-6 md:p-10">
+        <div className="w-full min-h-full bg-white animate-fade-in-up p-6 md:p-6">
+
+            {jobStatus === 'incoming' && (
+                <IncomingRequestOverlay
+                    onAccept={handleAcceptRequest}
+                    onDecline={handleDeclineRequest}
+                />
+            )}
+
+            <JobCompletionModal
+                isOpen={isCompletionModalOpen}
+                onClose={handleCloseCompletionModal}
+            />
+
             <div className="max-w-7xl mx-auto space-y-8">
                 {/* Header Section */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -19,6 +71,12 @@ export default function ArtisanDashboardPage() {
                         <p className="text-gray-500">Welcome back, {currentUser.name}. Here's your business overview.</p>
                     </div>
                     <div className="flex items-center gap-3">
+                        <button
+                            onClick={handleSimulateRequest}
+                            className="px-4 py-2 bg-gray-900 text-white text-xs font-bold uppercase tracking-widest rounded-xl hover:bg-black transition-colors"
+                        >
+                            Simulate Request
+                        </button>
                         <span className="px-3 py-1 bg-green-50 text-brand-green text-sm font-bold rounded-full border border-green-100 flex items-center gap-1">
                             <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
                             Online

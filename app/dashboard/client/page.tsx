@@ -1,15 +1,17 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import StatsCard from '@/components/dashboard/StatsCard';
 import { FaTasks, FaDollarSign, FaHeart, FaStar } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useAuthStore } from '@/store/useAuthStore';
+import PaymentModal from '@/components/dashboard/client/PaymentModal';
 
 export default function ClientDashboard() {
     const { user } = useAuthStore();
     const currentUser = user || { name: "Customer" };
+    const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
 
     const stats = [
         { icon: <FaTasks size={24} />, label: 'Active Requests', value: '3', color: 'blue' as const },
@@ -24,8 +26,19 @@ export default function ClientDashboard() {
         { id: 3, name: 'Tunde Adeyemi', specialty: 'Carpenter', rating: 4.8, reviews: 156, image: null },
     ];
 
+    const handlePaymentSuccess = () => {
+        setIsPaymentModalOpen(false);
+        // Show success message or redirect logic if needed
+    };
+
     return (
         <div className="w-full min-h-full bg-white animate-fade-in-up p-6 md:p-10">
+            <PaymentModal
+                isOpen={isPaymentModalOpen}
+                onClose={() => setIsPaymentModalOpen(false)}
+                onPaymentSuccess={handlePaymentSuccess}
+            />
+
             <div className="max-w-7xl mx-auto space-y-8">
                 {/* Header Section */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -34,6 +47,36 @@ export default function ClientDashboard() {
                             Dashboard
                         </h1>
                         <p className="text-gray-500">Welcome back, {currentUser.name}. Manage your projects and find experts.</p>
+                    </div>
+                </div>
+
+                {/* Active Booking Payment Demo */}
+                <div className="bg-brand-green/5 border border-brand-green/20 rounded-[2rem] p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div className="flex items-center gap-6">
+                        <div className="w-16 h-16 rounded-2xl shrink-0 overflow-hidden shadow-lg shadow-brand-green/20 border-2 border-white">
+                            <img src="/assets/images/marcus_profile.png" alt="Marcus Rivera" className="w-full h-full object-cover" />
+                        </div>
+                        <div>
+                            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white rounded-full border border-gray-100 mb-2">
+                                <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                                <span className="text-xs font-black uppercase tracking-widest text-gray-500">Payment Pending</span>
+                            </div>
+                            <h3 className="text-xl font-black text-gray-900 mb-1">Plumbing Repair - Kitchen</h3>
+                            <p className="text-gray-500 font-medium text-sm">Completed by <span className="font-bold text-gray-900">Marcus Rivera</span> • 3 hrs ago</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-6 w-full md:w-auto">
+                        <div className="hidden md:block text-right">
+                            <p className="text-xs font-black uppercase tracking-widest text-gray-400 mb-1">Total Due</p>
+                            <p className="text-2xl font-black text-gray-900">₦185.50</p>
+                        </div>
+                        <button
+                            onClick={() => setIsPaymentModalOpen(true)}
+                            className="bg-brand-green hover:bg-green-700 text-white font-black py-4 px-8 rounded-2xl transition-all shadow-xl shadow-brand-green/20 hover:scale-[1.02] active:scale-[0.98] w-full md:w-auto flex items-center justify-center gap-2"
+                        >
+                            Pay Now
+                            <span className="material-symbols-outlined">payments</span>
+                        </button>
                     </div>
                 </div>
 

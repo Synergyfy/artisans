@@ -36,6 +36,10 @@ export default function Signup() {
             role: role,
             name: role === 'artisan' ? 'New Artisan' : 'New Customer'
         });
+
+        setTimeout(() => {
+            router.push('/verify-email');
+        }, 1500);
     };
 
     return (

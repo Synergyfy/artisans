@@ -21,7 +21,6 @@ const roleNavItems: Record<string, NavItem[]> = {
     admin: [
         { label: 'Overview', href: '/dashboard/admin', icon: FaHome },
         { label: 'Users', href: '/dashboard/admin/users', icon: FaUsers },
-        { label: 'Artisans', href: '/dashboard/admin/artisans', icon: FaCheckCircle },
         { label: 'Tasks', href: '/dashboard/admin/tasks', icon: FaTasks },
         { label: 'Payments', href: '/dashboard/admin/payments', icon: FaDollarSign },
         { label: 'Settings', href: '/dashboard/admin/settings', icon: FaCog },
