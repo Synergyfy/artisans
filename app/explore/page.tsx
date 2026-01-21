@@ -27,14 +27,7 @@ const Popup = dynamic(
 );
 
 // Fix for default marker icon in Next.js
-import L from 'leaflet';
-const DefaultIcon = L.icon({
-    iconUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png',
-    shadowUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png',
-    iconSize: [25, 41],
-    iconAnchor: [12, 41]
-});
-L.Marker.prototype.options.icon = DefaultIcon;
+// Fix for default marker icon in Next.js handled in useEffect
 
 const ARTISANS = [
     {
@@ -94,6 +87,16 @@ export default function ExplorePage() {
 
     useEffect(() => {
         setIsMounted(true);
+        // Dynamically import Leaflet to configure icons only on client side
+        import('leaflet').then((L) => {
+            const DefaultIcon = L.icon({
+                iconUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png',
+                shadowUrl: 'https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41]
+            });
+            L.Marker.prototype.options.icon = DefaultIcon;
+        });
     }, []);
 
     const center = [6.5244, 3.3792]; // Lagos, Nigeria
@@ -130,7 +133,7 @@ export default function ExplorePage() {
                     )}
 
                     {/* Map Controls */}
-                    <div className="absolute bottom-10 right-10 flex flex-col gap-3 z-[400]">
+                    <div className="absolute bottom-10 right-10 flex flex-col gap-3 z-400">
                         <button className="w-12 h-12 bg-white rounded-2xl shadow-2xl border border-gray-100 flex items-center justify-center text-gray-900 hover:text-brand-green transition-all hover:scale-110">
                             <FaLocationArrow size={18} />
                         </button>
@@ -138,7 +141,7 @@ export default function ExplorePage() {
                 </div>
 
                 {/* Discovery Sidebar */}
-                <div className="relative z-[500] w-full max-w-lg bg-white/95 backdrop-blur-3xl shadow-2xl border-r border-gray-100 flex flex-col h-full pointer-events-auto">
+                <div className="relative z-500 w-full max-w-lg bg-white/95 backdrop-blur-3xl shadow-2xl border-r border-gray-100 flex flex-col h-full pointer-events-auto">
                     <div className="p-8 border-b border-gray-50 space-y-8">
                         {/* Search */}
                         <div className="relative group">
@@ -261,7 +264,7 @@ export default function ExplorePage() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[1000] flex items-center justify-center p-6 bg-gray-900/40 backdrop-blur-md"
+                        className="fixed inset-0 z-1000 flex items-center justify-center p-6 bg-gray-900/40 backdrop-blur-md"
                     >
                         <motion.div
                             initial={{ scale: 0.9, y: 20 }}
